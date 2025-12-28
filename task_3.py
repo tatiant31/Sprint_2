@@ -9,6 +9,8 @@ class PointsForPlace:
       if place > 100:
          print('Баллы начисляются только первым 100 участникам')
          return points
+      if place < 1:
+         print('Спортсмен не может занять нулевое или отрицательное место')
       points=101-place
       return points
 
@@ -23,8 +25,7 @@ class PointsForMeters:
       return points
 
 class TotalPoints(PointsForPlace, PointsForMeters):
-   @staticmethod
-   def get_total_points(meters,place):
+   def get_total_points(self,meters,place):
       place_points = PointsForPlace.get_points_for_place(place)
       meters_points = PointsForMeters.get_points_for_meters(meters)
       total = place_points + meters_points
